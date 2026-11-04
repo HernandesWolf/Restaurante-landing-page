@@ -4,6 +4,8 @@ Base pronta para **restaurantes, pizzarias e lanchonetes** que querem um site bo
 
 > Exemplo de marca usado no projeto: **Sabor 84** (restaurante familiar que abre à noite e nos fins de semana).
 
+![Landing page do Sabor 84 — banner principal](docs/screenshot-hero.png)
+
 ---
 
 ## ✨ O que tem aqui
