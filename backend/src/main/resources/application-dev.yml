@@ -1,0 +1,10 @@
+# Perfil "dev": roda sem PostgreSQL, com banco H2 em memória.
+# mvn spring-boot:run -Dspring-boot.run.profiles=dev
+spring:
+  datasource:
+    url: jdbc:h2:mem:restaurante;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop

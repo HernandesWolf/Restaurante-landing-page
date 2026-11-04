@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurante &amp; Pizzaria</title>
+  <meta name="description" content="Cardápio, pedidos online e reserva de mesa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="topo">
+    <div class="container topo__in">
+      <a href="#inicio" class="logo"><span class="logo__ico" aria-hidden="true">🍕</span><span data-cfg="nome">Sabor 84</span></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">☰</button>
+      <nav id="nav" class="nav" aria-label="Principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#reserva">Reservas</a>
+        <a href="#localizacao">Localização</a>
+      </nav>
+      <button class="btn btn--primario topo__cta" data-abrir-pedido>Peça Agora <span class="contador" id="contador" hidden>0</span></button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ BANNER PRINCIPAL ============ -->
+    <section class="hero" id="inicio">
+      <div class="container hero__in">
+        <p class="selo" data-cfg="tipo">Restaurante &amp; Pizzaria</p>
+        <h1 data-cfg="slogan">Sabor de família, do forno até a sua mesa.</h1>
+        <p class="hero__txt" data-cfg="descricao"></p>
+        <div class="hero__acoes">
+          <button class="btn btn--primario btn--grande" data-abrir-pedido>Peça Agora</button>
+          <a class="btn btn--contorno btn--grande" href="#reserva">Reservar mesa</a>
+        </div>
+        <ul class="hero__info">
+          <li>🕖 <span id="hero-horario"></span></li>
+          <li>📍 <span data-cfg="endereco"></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="secao" id="sobre">
+      <div class="container">
+        <h2>Nossa história</h2>
+        <p class="secao__sub">Um restaurante familiar, feito com carinho para quem gosta de comer bem.</p>
+        <div class="cards3">
+          <article class="card-info"><span aria-hidden="true">👨‍🍳</span><h3>Receitas de família</h3><p>Pratos preparados na hora, com o tempero que passa de geração em geração.</p></article>
+          <article class="card-info"><span aria-hidden="true">🍅</span><h3>Ingredientes frescos</h3><p>Seleção cuidadosa de ingredientes para garantir sabor em cada mordida.</p></article>
+          <article class="card-info"><span aria-hidden="true">🕯️</span><h3>Ambiente acolhedor</h3><p>Um lugar tranquilo para jantar à noite e aproveitar o fim de semana.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CARDÁPIO ============ -->
+    <section class="secao secao--clara" id="cardapio">
+      <div class="container">
+        <h2>Cardápio</h2>
+        <p class="secao__sub">Escolha seus favoritos e faça o pedido em poucos cliques.</p>
+        <p class="aviso" id="menu-aviso" role="status" hidden></p>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+        <div class="grid-menu" id="menu-grid" aria-live="polite">
+          <p class="carregando">Carregando cardápio…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEPOIMENTOS ============ -->
+    <section class="secao" id="depoimentos">
+      <div class="container">
+        <h2>Quem já provou</h2>
+        <p class="secao__sub">O que nossos clientes dizem.</p>
+        <div class="cards3" id="depoimentos-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ RESERVA ============ -->
+    <section class="secao secao--escura" id="reserva">
+      <div class="container reserva">
+        <div>
+          <h2>Reserve sua mesa</h2>
+          <p class="secao__sub">Garanta seu lugar para o jantar ou para o fim de semana. Confirmamos pelo telefone informado.</p>
+        </div>
+        <form id="reserva-form" class="form" novalidate>
+          <label>Nome
+            <input name="nomeCliente" type="text" maxlength="100" autocomplete="name" required>
+          </label>
+          <label>Telefone / WhatsApp
+            <input name="telefone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="(11) 99999-9999" required>
+          </label>
+          <div class="form__linha">
+            <label>Data e hora
+              <input name="dataHora" id="reserva-data" type="datetime-local" required>
+            </label>
+            <label>Pessoas
+              <input name="quantidadePessoas" type="number" min="1" max="20" value="2" required>
+            </label>
+          </div>
+          <button class="btn btn--primario btn--grande" type="submit">Reservar</button>
+          <p class="form__msg" id="reserva-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ LOCALIZAÇÃO ============ -->
+    <section class="secao" id="localizacao">
+      <div class="container local">
+        <div>
+          <h2>Onde estamos</h2>
+          <ul class="local__lista">
+            <li><strong>Endereço</strong><span data-cfg="endereco"></span></li>
+            <li><strong>Horários</strong><span id="local-horarios"></span></li>
+            <li><strong>Contato</strong><a id="local-tel" href="#"></a></li>
+          </ul>
+          <a class="btn btn--primario" id="local-whats" href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+        <iframe id="mapa" title="Mapa com a localização do restaurante" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="rodape">
+    <div class="container rodape__in">
+      <p>© <span id="ano"></span> <span data-cfg="nome">Sabor 84</span> · <span data-cfg="tipo"></span></p>
+      <p><a id="rodape-insta" href="#" target="_blank" rel="noopener" hidden>Instagram</a></p>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL DE PEDIDO ============ -->
+  <dialog id="pedido-modal" aria-labelledby="pedido-titulo">
+    <div class="modal__cab">
+      <h2 id="pedido-titulo">Seu pedido</h2>
+      <button class="modal__fechar" id="pedido-fechar" aria-label="Fechar">✕</button>
+    </div>
+
+    <form id="pedido-form" novalidate>
+      <div class="add-linha">
+        <select id="pedido-add" aria-label="Adicionar item ao pedido"></select>
+        <button type="button" class="btn btn--contorno-escuro" id="pedido-add-btn">Adicionar</button>
+      </div>
+
+      <ul class="carrinho" id="carrinho"></ul>
+      <p class="carrinho__vazio" id="carrinho-vazio">Seu pedido está vazio. Escolha um item acima ou no cardápio.</p>
+      <p class="carrinho__total">Total <strong id="carrinho-total">R$ 0,00</strong></p>
+
+      <label>Seu nome
+        <input name="nomeCliente" type="text" maxlength="100" autocomplete="name" required>
+      </label>
+      <label>Telefone / WhatsApp <small>(opcional)</small>
+        <input name="telefone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="(11) 99999-9999">
+      </label>
+      <label>Observações <small>(opcional)</small>
+        <textarea name="observacao" maxlength="300" rows="2" placeholder="Ex.: sem cebola, entregar no portão azul"></textarea>
+      </label>
+
+      <button class="btn btn--primario btn--grande btn--cheio" type="submit" id="pedido-enviar">Enviar pedido</button>
+      <p class="form__msg" id="pedido-msg" role="alert"></p>
+    </form>
+
+    <div id="pedido-ok" class="pedido-ok" hidden>
+      <p class="pedido-ok__ico" aria-hidden="true">✅</p>
+      <h3>Pedido recebido!</h3>
+      <p>Número do pedido: <strong id="pedido-ok-id"></strong></p>
+      <p>Total: <strong id="pedido-ok-total"></strong></p>
+      <button class="btn btn--primario" id="pedido-ok-fechar">Fechar</button>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

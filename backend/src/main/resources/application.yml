@@ -1,0 +1,27 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: restaurante-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/restaurante}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  jwt:
+    # Mínimo de 32 caracteres. EM PRODUÇÃO defina a variável JWT_SECRET!
+    secret: ${JWT_SECRET:troque-esta-chave-em-producao-por-algo-bem-grande-123456}
+    expiration-minutes: 120
+  cors:
+    # Origens do front-end separadas por vírgula (ex.: https://seu-usuario.github.io)
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5500,http://127.0.0.1:5500}
+  admin:
+    username: ${ADMIN_USER:admin}
+    # Senha padrão do README (123456). EM PRODUÇÃO defina ADMIN_PASSWORD!
+    password: ${ADMIN_PASSWORD:123456}
