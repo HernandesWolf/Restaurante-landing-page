@@ -1,4 +1,6 @@
-# 🍕 Restaurante & Pizzaria — Landing Page + API
+<p align="center"><img src="docs/banner-restaurante.svg" alt="Restaurante — Landing Page e API REST" width="100%" /></p>
+
+# Restaurante & Pizzaria — Landing Page + API
 
 Base pronta para **restaurantes, pizzarias e lanchonetes** que querem um site bonito com **cardápio online, pedidos e reserva de mesa**. Pensada para ser reaproveitada: trocou os dados do cliente, subiu, entregou.
 
