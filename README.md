@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner-restaurante.svg" alt="Restaurante — Landing Page e API REST" width="100%" /></p>
+<p align="center"><img src="docs/banner-restaurante.svg" alt="Restaurante — Landing Page e API REST" width="640" /></p>
 
 # Restaurante & Pizzaria — Landing Page + API
 
